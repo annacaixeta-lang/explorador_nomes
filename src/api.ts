@@ -2,9 +2,8 @@ import type { Sexo } from './types'
 
 const BASE = 'https://servicodados.ibge.gov.br/api/v2/censos/nomes'
 
-// Vários nomes vão na mesma URL, separados por "|"
 export function urlNomes(nomes: string[]): string | null {
-  if (nomes.length === 0) return null // sem nome, o useFetch não busca nada
+  if (nomes.length === 0) return null
   return `${BASE}/${nomes.map(encodeURIComponent).join('|')}`
 }
 

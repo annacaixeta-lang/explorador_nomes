@@ -14,7 +14,7 @@ type Props = {
 }
 
 export function Comparador({ nomes, aoMudarNomes, favoritos, aoAlternarFavorito }: Props) {
-  const [texto, setTexto] = useState('') // input controlado
+  const [texto, setTexto] = useState('')
   const [aviso, setAviso] = useState('')
   const { dados, erro, carregando, tentarDeNovo } = useFetch<NomeCenso[]>(urlNomes(nomes))
 
@@ -22,14 +22,14 @@ export function Comparador({ nomes, aoMudarNomes, favoritos, aoAlternarFavorito 
   const ausentes = dados ? nomes.filter((n) => !encontrados.includes(n)) : []
 
   function enviar(evento: FormEvent) {
-    evento.preventDefault() // impede o recarregamento da página
+    evento.preventDefault()
     const nome = normalizarNome(texto)
 
     if (!/^[A-Z]{2,}$/.test(nome)) return setAviso('Digite um só nome, apenas com letras.')
     if (nomes.includes(nome)) return setAviso(`${nome} já está na comparação.`)
     if (nomes.length === 3) return setAviso('Máximo de 3 nomes. Remova um antes.')
 
-    aoMudarNomes([...nomes, nome]) // array novo, sem push
+    aoMudarNomes([...nomes, nome])
     setTexto('')
     setAviso('')
   }

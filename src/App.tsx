@@ -8,7 +8,6 @@ type Tela = 'comparar' | 'ranking'
 
 export function App() {
   const [tela, setTela] = useState<Tela>('comparar')
-  // "nomes" mora aqui porque o Comparador e os Favoritos precisam dele
   const [nomes, setNomes] = useState<string[]>([])
   const [favoritos, setFavoritos] = useLocalStorage<string[]>('nomes-favoritos', [])
 
@@ -18,7 +17,6 @@ export function App() {
     )
   }
 
-  // Clicar num favorito: reage ao clique direto, sem useEffect
   function abrirFavorito(nome: string) {
     setTela('comparar')
     setNomes((atuais) => (atuais.includes(nome) ? atuais : [...atuais, nome].slice(-3)))

@@ -9,7 +9,6 @@ export function Ranking() {
   const [decada, setDecada] = useState(1990)
   const [sexo, setSexo] = useState<Sexo>('F')
 
-  // Mudou o select -> mudou o estado -> mudou a URL -> o hook busca de novo
   const { dados, erro, carregando, tentarDeNovo } = useFetch<RankingResposta[]>(
     urlRanking(decada, sexo),
   )

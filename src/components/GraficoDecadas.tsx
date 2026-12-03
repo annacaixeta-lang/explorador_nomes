@@ -2,15 +2,13 @@ import { CORES, PERIODOS, numero } from '../formatos'
 import type { NomeCenso } from '../types'
 
 type Props = {
-  nomes: string[] // ordem escolhida pelo usuário (define a cor)
+  nomes: string[]
   dados: NomeCenso[]
 }
 
 export function GraficoDecadas({ nomes, dados }: Props) {
-  // Tudo aqui é calculado na renderização: não precisa de estado nem de efeito
   const maior = Math.max(...dados.flatMap((d) => d.res.map((r) => r.frequencia)), 1)
 
-  // Década sem registro não vem no JSON, então vale 0
   const frequencia = (nome: string, periodo: string) =>
     dados.find((d) => d.nome === nome)?.res.find((r) => r.periodo === periodo)?.frequencia ?? 0
 
@@ -26,7 +24,6 @@ export function GraficoDecadas({ nomes, dados }: Props) {
                   key={nome}
                   title={`${nome}, ${p.rotulo}: ${numero(valor)}`}
                   className={`w-full max-w-6 ${CORES[i]}`}
-                  // altura é um valor calculado, por isso vai em style
                   style={{ height: `${(valor / maior) * 100}%` }}
                 />
               )
