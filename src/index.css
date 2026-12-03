@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Tema "Cartório": papel de certidão, tinta e carimbo */
+@theme {
+  --color-papel: #f4ecd8;
+  --color-folha: #fbf7ea;
+  --color-tinta: #1f2a44;
+  --color-carimbo: #a8322d;
+  --color-selo: #2f6b4f;
+  --font-titulo: "Fraunces", serif;
+  --font-maquina: "Courier Prime", monospace;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-maquina);
+}
